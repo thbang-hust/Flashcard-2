@@ -23,6 +23,7 @@ progress{width:100%;accent-color:var(--main)}
 .pic{font-size:6rem;line-height:1.2}
 .big{font:700 2.2rem/1.2 Georgia,serif;overflow-wrap:anywhere}
 .mute{color:var(--mute)}
+.pic img{max-width:100%;height:200px;object-fit:contain;border-radius:10px}
 a{color:var(--main)}
 #opts button{flex-basis:45%}
 #opts .ok{background:#2e9e63;color:#fff}
@@ -40,7 +41,7 @@ a{color:var(--main)}
 <select id="status" aria-label="Trạng thái"><option value="">Tất cả</option><option value="new">Chưa thuộc</option><option value="done">Đã thuộc</option><option value="hard">Cần ôn</option></select>
 </div>
 <div class="row"><input id="q" placeholder="Tìm từ hoặc nghĩa"><button id="shuf">🔀 Trộn</button><button id="dir">Anh → Việt</button></div>
-<div class="row"><select id="count" aria-label="Số từ ngẫu nhiên"><option value="10">10 từ</option><option value="20" selected>20 từ</option><option value="50">50 từ</option></select><button id="rand">🎯 Ôn ngẫu nhiên</button></div>
+<div class="row"><select id="count" aria-label="Số từ ngẫu nhiên"><option value="10">10 từ</option><option value="20" selected>20 từ</option><option value="50">50 từ</option></select><button id="rand">🎯 Ôn ngẫu nhiên</button><button id="all">📚 Xem tất cả</button></div>
 <progress id="bar" max="190"></progress>
 <div class="mute" id="info"></div>
 <div id="card" tabindex="0"></div>
@@ -240,13 +241,204 @@ Bypass|ˈbaɪpæs|n|Đường vòng|🔄
 Cabin|ˈkæbɪn|n|Khoang (máy bay, tàu), nhà gỗ nhỏ|🛖
 Cafeteria|ˌkæfəˈtɪriə|n|Quán ăn tự phục vụ|🍱
 Calculate|ˈkælkjuleɪt|v|Tính toán|🔢`;
+const EX=`A majority of staff agree.|Đa số nhân viên đồng ý.
+We sell a variety of teas.|Chúng tôi bán nhiều loại trà.
+Welcome aboard!|Chào mừng lên tàu!
+This cleaner is abrasive.|Chất tẩy này có tính mài mòn.
+I like abstract art.|Tôi thích tranh trừu tượng.
+There is an abundance of food.|Có rất nhiều thức ăn.
+Water is abundant here.|Ở đây nước dồi dào.
+Please accept my offer.|Xin hãy nhận đề nghị của tôi.
+The price is acceptable.|Giá này chấp nhận được.
+You can access the file online.|Bạn có thể truy cập tệp trực tuyến.
+I accidentally deleted it.|Tôi lỡ tay xóa nó.
+The hotel can accommodate 200 guests.|Khách sạn chứa được 200 khách.
+Check the rules and act accordingly.|Xem quy định và làm theo.
+I opened a bank account.|Tôi đã mở tài khoản ngân hàng.
+She is an accountant.|Cô ấy là kế toán viên.
+He works in accounting.|Anh ấy làm ngành kế toán.
+The report is accurate.|Báo cáo này chính xác.
+Please answer accurately.|Hãy trả lời chính xác.
+We achieved our goal.|Chúng tôi đã đạt mục tiêu.
+This is a great achievement.|Đây là thành tựu lớn.
+They acquired a small company.|Họ thâu tóm một công ty nhỏ.
+The acquisition was announced today.|Thương vụ thâu tóm được công bố hôm nay.
+We must act now.|Ta phải hành động ngay.
+Activate your card first.|Hãy kích hoạt thẻ trước.
+He is a new addition to the team.|Anh ấy là thành viên mới của nhóm.
+There is no additional fee.|Không có phụ phí.
+We will address the problem.|Chúng tôi sẽ xử lý vấn đề.
+The room has adequate light.|Phòng đủ ánh sáng.
+All staff must adhere to the rules.|Nhân viên phải tuân thủ quy định.
+We booked adjoining rooms.|Chúng tôi đặt phòng liền kề.
+The adjournment lasted an hour.|Cuộc họp tạm hoãn một giờ.
+Adjust the seat, please.|Hãy chỉnh lại ghế.
+The desk is adjustable.|Bàn này điều chỉnh được.
+We made a small adjustment.|Chúng tôi đã chỉnh một chút.
+She administers the budget.|Cô ấy quản lý ngân sách.
+He works in administration.|Anh ấy làm ở bộ phận quản lý.
+I do administrative work.|Tôi làm việc hành chính.
+Ask the system administrator.|Hãy hỏi quản trị viên hệ thống.
+I admire your work.|Tôi ngưỡng mộ công việc của bạn.
+Admission is free.|Vào cửa miễn phí.
+We adopted a new policy.|Chúng tôi áp dụng chính sách mới.
+Advance booking is required.|Cần đặt trước.
+This is an advanced course.|Đây là khóa nâng cao.
+There are chances for advancement.|Có cơ hội thăng tiến.
+Experience is an advantage.|Kinh nghiệm là lợi thế.
+We advertise online.|Chúng tôi quảng cáo trực tuyến.
+I saw your advertisement.|Tôi đã thấy quảng cáo của bạn.
+She works in advertising.|Cô ấy làm ngành quảng cáo.
+The design has aesthetic value.|Thiết kế có giá trị thẩm mỹ.
+Rain affects sales.|Mưa ảnh hưởng doanh số.
+I can't afford a car.|Tôi không đủ tiền mua ô tô.
+The rent is affordable.|Tiền thuê phải chăng.
+The shoes are affordably priced.|Giày có giá phải chăng.
+What is on the agenda?|Chương trình họp có gì?
+I agree with you.|Tôi đồng ý với bạn.
+We signed an agreement.|Chúng tôi đã ký thỏa thuận.
+Agriculture is important here.|Nông nghiệp ở đây rất quan trọng.
+We aim to grow.|Chúng tôi nhắm tới tăng trưởng.
+A fire alert sounded.|Có báo động cháy.
+I got a weather alert.|Tôi nhận được cảnh báo thời tiết.
+Align the text to the left.|Căn văn bản sang trái.
+Smoking is not allowed.|Không được phép hút thuốc.
+We work on alternate weekends.|Chúng tôi làm cách tuần vào cuối tuần.
+Is there an alternative?|Có phương án khác không?
+He watched in amazement.|Anh ấy nhìn đầy ngạc nhiên.
+She is very ambitious.|Cô ấy rất tham vọng.
+The hotel has many amenities.|Khách sạn có nhiều tiện nghi.
+The analysis is complete.|Bản phân tích đã xong.
+He is a financial analyst.|Anh ấy là nhà phân tích tài chính.
+Let's analyze the data.|Hãy phân tích dữ liệu.
+We visited an ancient temple.|Chúng tôi thăm một ngôi đền cổ.
+He told a funny anecdote.|Anh ấy kể một giai thoại vui.
+Today is our anniversary.|Hôm nay là ngày kỷ niệm của chúng tôi.
+I have an announcement.|Tôi có một thông báo.
+We hold an annual meeting.|Chúng tôi họp thường niên.
+We anticipate high demand.|Chúng tôi dự đoán nhu cầu cao.
+This vase is an antique.|Chiếc bình này là đồ cổ.
+The store sells sports apparel.|Cửa hàng bán đồ thể thao.
+A message appeared.|Một tin nhắn xuất hiện.
+Appearance matters at interviews.|Ngoại hình quan trọng khi phỏng vấn.
+See the appendix.|Xem phụ lục.
+Turn off the appliance.|Hãy tắt thiết bị.
+We have ten applicants.|Chúng tôi có mười ứng viên.
+Send your application today.|Hãy gửi đơn hôm nay.
+Apply the cream twice a day.|Thoa kem ngày hai lần.
+I will apply for the job.|Tôi sẽ ứng tuyển công việc đó.
+They appointed a new manager.|Họ bổ nhiệm quản lý mới.
+I have a doctor's appointment.|Tôi có hẹn với bác sĩ.
+I appreciate your help.|Tôi cảm kích sự giúp đỡ của bạn.
+We are appreciative of your support.|Chúng tôi biết ơn sự ủng hộ của bạn.
+Winter is approaching.|Mùa đông đang đến gần.
+Wear appropriate clothes.|Hãy mặc đồ phù hợp.
+We need your approval.|Chúng tôi cần bạn chấp thuận.
+The boss approved the plan.|Sếp đã duyệt kế hoạch.
+It takes approximately one hour.|Mất khoảng một giờ.
+The architect drew the plans.|Kiến trúc sư đã vẽ bản thiết kế.
+It is an architectural wonder.|Đó là kỳ quan kiến trúc.
+I study architecture.|Tôi học kiến trúc.
+The files are in the archive.|Hồ sơ nằm trong kho lưu trữ.
+Don't argue with me.|Đừng tranh cãi với tôi.
+That is a strong argument.|Đó là lý lẽ thuyết phục.
+I will arrange a meeting.|Tôi sẽ sắp xếp cuộc họp.
+We made travel arrangements.|Chúng tôi đã thu xếp chuyến đi.
+This is artificial grass.|Đây là cỏ nhân tạo.
+Cost is one aspect.|Chi phí là một khía cạnh.
+He is an aspiring chef.|Anh ấy muốn trở thành đầu bếp.
+Assemble the chair here.|Lắp ghế ở đây.
+The assembly takes 20 minutes.|Việc lắp ráp mất 20 phút.
+We assess the risks.|Chúng tôi đánh giá rủi ro.
+She is a great asset.|Cô ấy là vốn quý.
+He assigned me a task.|Anh ấy giao việc cho tôi.
+I finished my assignment.|Tôi đã xong nhiệm vụ.
+May I assist you?|Tôi giúp gì được bạn?
+Thank you for your assistance.|Cảm ơn bạn đã hỗ trợ.
+She is my assistant.|Cô ấy là trợ lý của tôi.
+He is a sales associate.|Anh ấy là nhân viên bán hàng.
+There are risks associated with it.|Có rủi ro đi kèm.
+I assume you are busy.|Tôi cho là bạn đang bận.
+I assure you it is safe.|Tôi đảm bảo nó an toàn.
+The astronaut went into space.|Phi hành gia bay vào vũ trụ.
+I love astronomy.|Tôi mê thiên văn học.
+Delivery is at no charge.|Giao hàng miễn phí.
+The athlete runs fast.|Vận động viên chạy nhanh.
+He has an athletic body.|Anh ấy có thân hình thể thao.
+I will attempt the test.|Tôi sẽ thử làm bài thi.
+Please attend the meeting.|Vui lòng dự họp.
+Attendance is required.|Bắt buộc tham dự.
+Ask the flight attendant.|Hãy hỏi tiếp viên.
+Each attendee gets a badge.|Mỗi người dự được phát thẻ.
+We expect 50 attendees.|Dự kiến có 50 người tham dự.
+Pay attention, please.|Xin chú ý.
+The sale attracts shoppers.|Đợt giảm giá thu hút khách.
+It is an attractive offer.|Đó là lời mời hấp dẫn.
+She is attuned to customer needs.|Cô ấy nắm bắt tốt nhu cầu khách.
+The painting was sold at auction.|Bức tranh được bán đấu giá.
+The audience clapped.|Khán giả vỗ tay.
+We need audiovisual equipment.|Chúng tôi cần thiết bị nghe nhìn.
+This is authentic Italian food.|Đây là món Ý chính gốc.
+Who is the author?|Tác giả là ai?
+Only he has the authority.|Chỉ anh ấy có thẩm quyền.
+I authorized the payment.|Tôi đã cho phép thanh toán.
+We use an automated system.|Chúng tôi dùng hệ thống tự động.
+He works in the automotive industry.|Anh ấy làm ngành ô tô.
+They test autonomous cars.|Họ thử nghiệm xe tự lái.
+Check the room availability.|Kiểm tra xem còn phòng không.
+Are you available today?|Hôm nay bạn rảnh không?
+The average is ten.|Trung bình là mười.
+Avoid rush hour.|Tránh giờ cao điểm.
+It is an award-winning film.|Đó là phim đoạt giải.
+We want to raise awareness.|Chúng tôi muốn nâng cao nhận thức.
+The sea is a lovely backdrop.|Biển là phông nền đẹp.
+We attended a banquet.|Chúng tôi dự yến tiệc.
+You are supposed to be here.|Đáng lẽ bạn phải ở đây.
+Flowers beautify the street.|Hoa làm đẹp đường phố.
+Take your belongings.|Hãy mang theo đồ cá nhân.
+You will benefit from this.|Bạn sẽ được lợi từ việc này.
+The job has good benefits.|Công việc có phúc lợi tốt.
+Beverages are free.|Đồ uống miễn phí.
+We made a bid.|Chúng tôi đã bỏ thầu.
+Can I have the bill?|Cho tôi hóa đơn nhé?
+Put it in the bin.|Bỏ nó vào thùng.
+The biographer interviewed her.|Người viết tiểu sử đã phỏng vấn bà.
+I read his biography.|Tôi đọc tiểu sử của ông ấy.
+We are paid biweekly.|Chúng tôi lãnh lương hai tuần một lần.
+We board at 9.|Chúng ta lên máy bay lúc 9 giờ.
+Show your boarding pass.|Xuất trình thẻ lên máy bay.
+That was a bold move.|Đó là bước đi táo bạo.
+I want to book a table.|Tôi muốn đặt bàn.
+She does the bookkeeping.|Cô ấy lo sổ sách.
+The park borders the river.|Công viên giáp sông.
+May I borrow your pen?|Cho tôi mượn bút nhé?
+We visited a botanical garden.|Chúng tôi thăm vườn bách thảo.
+The shop is on the boulevard.|Cửa hàng nằm trên đại lộ.
+We opened a new branch.|Chúng tôi mở chi nhánh mới.
+It is a breach of contract.|Đó là vi phạm hợp đồng.
+The view is breathtaking.|Cảnh đẹp ngoạn mục.
+Keep it brief.|Nói ngắn gọn thôi.
+The match is broadcast live.|Trận đấu được phát trực tiếp.
+Take a brochure.|Hãy lấy một tờ giới thiệu.
+The printer is broken.|Máy in bị hỏng.
+Fill the bucket with water.|Đổ đầy xô nước.
+We have a small budget.|Chúng tôi có ngân sách nhỏ.
+We buy paper in bulk.|Chúng tôi mua giấy số lượng lớn.
+Check the bulletin board.|Xem bảng tin.
+I enjoy the bustle of the city.|Tôi thích sự nhộn nhịp của phố.
+We bypassed the town.|Chúng tôi đi vòng qua thị trấn.
+Take the bypass.|Hãy đi đường vòng.
+We stayed in a cabin.|Chúng tôi ở nhà gỗ.
+Lunch is in the cafeteria.|Ăn trưa ở căng tin.
+Calculate the total cost.|Tính tổng chi phí.`.split('\n');
+const WIKI={"Accountant": "Accountant", "Agriculture": "Agriculture", "Anniversary": "Anniversary", "Antique": "Antique", "Apparel": "Clothing", "Architect": "Architect", "Architecture": "Architecture", "Archive": "Archive", "Astronaut": "Astronaut", "Astronomy": "Astronomy", "Athlete": "Athlete", "Auction": "Auction", "Audience": "Audience", "Author": "Author", "Banquet": "Banquet", "Beverage": "Drink", "Bill": "Invoice", "Bin": "Waste_container", "Boarding pass": "Boarding_pass", "Boulevard": "Boulevard", "Bucket": "Bucket", "Bulletin board": "Bulletin_board", "Cabin": "Log_cabin", "Cafeteria": "Cafeteria", "Appliance": "Home_appliance", "Assembly": "Assembly_line", "Automotive": "Car", "Autonomous": "Self-driving_car", "Aboard": "Boarding", "Board": "Boarding", "Botanical": "Botanical_garden", "Ancient": "Ancient_history", "Artificial": "Artificial_turf", "Brochure": "Brochure", "Broadcast": "Broadcasting", "Amenity": "Swimming_pool", "Bypass": "Bypass_(road)", "Accounting": "Accounting", "Bookkeeping": "Bookkeeping", "Attendant": "Flight_attendant", "Athletic": "Sport"};
 const T={n:['Danh từ','#e8b93c'],v:['Động từ','#ee8a55'],a:['Tính từ','#72ad4f'],r:['Trạng từ','#9b72c4'],p:['Cụm từ','#4a91d0'],q:['Cụm động từ','#6d8c9c']};
-const W=RAW.split('\n').map((l,i)=>{const[w,ipa,t,vi,e]=l.split('|');return{id:i+1,w,ipa,t,vi,e}});
+const W=RAW.split('\n').map((l,i)=>{const[w,ipa,t,vi,e]=l.split('|');return{ex:EX[i].split('|'),id:i+1,w,ipa,t,vi,e}});
 const $=id=>document.getElementById(id);
 let S={done:{},hard:{},dark:false};
 try{Object.assign(S,JSON.parse(localStorage.getItem('toeic190')))}catch(e){}
 const save=()=>{try{localStorage.setItem('toeic190',JSON.stringify(S))}catch(e){}};
-let list=[],i=0,mode='card',back=false,rev=false,answered=false;
+let list=[],i=0,mode='card',back=false,rev=false,answered=false,queue=null,pool=[];
 const mix=a=>{for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
 
 $('range').add(new Option('Cả 190 từ',''));
@@ -256,7 +448,7 @@ for(const k in T)$('pos').add(new Option(T[k][0],k));
 function filter(){
   const r=+$('range').value,p=$('pos').value,st=$('status').value,q=$('q').value.trim().toLowerCase();
   list=W.filter(x=>(!r||x.id>=r&&x.id<r+38)&&(!p||x.t==p)&&(!st||(st=='new'?!S.done[x.id]:S[st][x.id]))&&(x.w+' '+x.vi).toLowerCase().includes(q));
-  i=0;show();
+  queue=null;i=0;show();
 }
 function say(){
   const x=list[i];if(!x||!window.speechSynthesis)return;
@@ -270,16 +462,38 @@ function stats(){
   $('done').className=x&&S.done[x.id]?'on':'';
   $('hard').className=x&&S.hard[x.id]?'on':'';
 }
+const cache={};
+async function photo(x){
+  let url=(S.img||{})[x.id];
+  if(!url&&WIKI[x.w]){
+    try{
+      cache[x.w]??=(await(await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(WIKI[x.w]))).json()).thumbnail?.source;
+      url=cache[x.w];
+    }catch(e){}
+  }
+  if(!url||list[i]!==x||!$('pic'))return;
+  const im=new Image();im.alt='';
+  im.onload=()=>{if(list[i]===x&&$('pic'))$('pic').replaceChildren(im)};
+  im.src=url;
+}
+function setImg(){
+  const x=list[i],u=prompt('Dán địa chỉ ảnh (để trống để dùng ảnh mặc định):');
+  if(u===null)return;
+  S.img??={};
+  if(u.trim())S.img[x.id]=u.trim();else delete S.img[x.id];
+  save();face();
+}
 function face(){
   const x=list[i],c=$('card');
   c.style.setProperty('--c',T[x.t][1]);
   const meaning=`<div class="big">${x.vi}</div>`;
   const word=`<div class="big">${x.w}</div><div class="mute">/${x.ipa}/</div>`;
-  const full=`<div class="pic">${x.e}</div>${word}${meaning}<div class="mute">${T[x.t][0]}</div><a target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(x.w)}">Xem ảnh thực tế</a>`;
-  if(mode=='card')c.innerHTML=back?full:`<div class="pic">${x.e}</div>${rev?meaning:word}<p class="mute">Chạm để lật</p>`;
+  const full=`<div class="pic" id="pic">${x.e}</div>${word}${meaning}<div class="mute">${T[x.t][0]}</div><p><i>${x.ex[0]}</i><br><span class="mute">${x.ex[1]}</span></p><a target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(x.w)}">Tìm ảnh trên Google</a><button onclick="event.stopPropagation();setImg()">Đổi ảnh</button>`;
+  if(mode=='card')c.innerHTML=back?full:`<div class="pic" id="pic">${x.e}</div>${rev?meaning:word}<p class="mute">Chạm để lật</p>`;
   else if(answered)c.innerHTML=full;
-  else if(mode=='quiz')c.innerHTML=`<div class="pic">${x.e}</div>${rev?meaning:word}`;
-  else c.innerHTML=`<div class="pic">${x.e}</div>${meaning}<p class="mute">Bấm 🔊 để nghe, rồi gõ từ tiếng Anh</p>`;
+  else if(mode=='quiz')c.innerHTML=`<div class="pic" id="pic">${x.e}</div>${rev?meaning:word}`;
+  else c.innerHTML=`<div class="pic" id="pic">${x.e}</div>${meaning}<p class="mute">Bấm 🔊 để nghe, rồi gõ từ tiếng Anh</p>`;
+  photo(x);
 }
 function show(){
   back=answered=false;$('opts').innerHTML='';stats();
@@ -316,7 +530,9 @@ function finish(ok){
   if(!ok){S.hard[list[i].id]=1;save()}
   face();stats();say();
 }
-function go(d){if(list.length){i=(i+d+list.length)%list.length;show()}}
+function go(d){
+  if(queue&&d>0&&i==list.length-1)return batch();
+  if(list.length){i=(i+d+list.length)%list.length;show()}}
 function flip(){
   if(mode!='card'||!list[i])return;
   back=!back;face();
@@ -337,7 +553,12 @@ $('modes').onclick=e=>{if(e.target.dataset.m)setMode(e.target.dataset.m)};
 ['range','pos','status'].forEach(k=>$(k).onchange=filter);
 $('q').oninput=filter;
 $('shuf').onclick=()=>{mix(list);i=0;show()};
-$('rand').onclick=()=>{filter();list=mix(list).slice(0,+$('count').value);show()};
+function batch(){
+  if(!queue.length)queue=mix([...pool]);
+  list=queue.splice(0,+$('count').value);i=0;show();
+}
+$('rand').onclick=()=>{filter();if(!list.length)return;pool=list;queue=mix([...pool]);batch()};
+$('all').onclick=()=>{['range','pos','status','q'].forEach(k=>$(k).value='');filter()};
 $('dir').onclick=()=>{rev=!rev;$('dir').textContent=rev?'Việt → Anh':'Anh → Việt';show()};
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('say').onclick=say;
 $('done').onclick=()=>mark('done');$('hard').onclick=()=>mark('hard');
