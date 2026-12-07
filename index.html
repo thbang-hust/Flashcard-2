@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flashcard TOEIC: 190 từ</title>
+<style>
+:root{--bg:#e8f0ec;--card:#fff;--ink:#14332a;--mute:#5b7269;--main:#1f6b4f;color-scheme:light}
+.dark{--bg:#10211b;--card:#1b332a;--ink:#e6f2ec;--mute:#9db8ac;--main:#5cc79d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:16px}
+h1{font-size:1.3rem;margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid #8aa59955;border-radius:10px;padding:8px 12px}
+button{cursor:pointer}
+.row>*{flex:1 1 auto}
+.on{background:var(--main);color:var(--bg)}
+progress{width:100%;accent-color:var(--main)}
+#card{background:var(--card);border-top:12px solid var(--c);border-radius:18px;min-height:360px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;cursor:pointer}
+#card.flip{animation:f .25s}
+@keyframes f{from{transform:scaleX(.1)}}
+.pic{font-size:6rem;line-height:1.2}
+.big{font:700 2.2rem/1.2 Georgia,serif;overflow-wrap:anywhere}
+.mute{color:var(--mute)}
+a{color:var(--main)}
+#opts button{flex-basis:45%}
+#opts .ok{background:#2e9e63;color:#fff}
+#opts .no{background:#c8503f;color:#fff}
+@media(prefers-reduced-motion:reduce){#card.flip{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="row"><h1>Flashcard TOEIC</h1><button id="theme" style="flex:0">🌓</button></div>
+<div class="row" id="modes"><button data-m="card">Lật thẻ</button><button data-m="quiz">Trắc nghiệm</button><button data-m="type">Nghe và gõ</button></div>
+<div class="row">
+<select id="range" aria-label="Nhóm từ"></select>
+<select id="pos" aria-label="Loại từ"><option value="">Mọi loại từ</option></select>
+<select id="status" aria-label="Trạng thái"><option value="">Tất cả</option><option value="new">Chưa thuộc</option><option value="done">Đã thuộc</option><option value="hard">Cần ôn</option></select>
+</div>
+<div class="row"><input id="q" placeholder="Tìm từ hoặc nghĩa"><button id="shuf">🔀 Trộn</button><button id="dir">Anh → Việt</button></div>
+<div class="row"><select id="count" aria-label="Số từ ngẫu nhiên"><option value="10">10 từ</option><option value="20" selected>20 từ</option><option value="50">50 từ</option></select><button id="rand">🎯 Ôn ngẫu nhiên</button></div>
+<progress id="bar" max="190"></progress>
+<div class="mute" id="info"></div>
+<div id="card" tabindex="0"></div>
+<div class="row" id="opts"></div>
+<div class="row"><button id="prev">◀ Trước</button><button id="say">🔊 Đọc</button><button id="next">Sau ▶</button></div>
+<div class="row"><button id="hard">⭐ Cần ôn</button><button id="done">✅ Đã thuộc</button></div>
+<p class="mute">Phím tắt: ← → chuyển thẻ, Space lật, S đọc, K đã thuộc, H cần ôn. Trên điện thoại có thể vuốt trái, phải.</p>
+</main>
+<script>
+const RAW=`A majority of|ə məˈdʒɔːrəti əv|p|Đa số, phần lớn|👥
+A variety of|ə vəˈraɪəti əv|p|Đa dạng|🌈
+Aboard|əˈbɔːrd|r|Trên tàu, trên xe|🚢
+Abrasive|əˈbreɪsɪv|a|Có tính mài mòn, thô ráp|🪨
+Abstract|ˈæbstrækt|a|Trừu tượng|🌀
+Abundance|əˈbʌndəns|n|Sự phong phú, dồi dào|🌾
+Abundant|əˈbʌndənt|a|Dồi dào, phong phú|🧺
+Accept|əkˈsept|v|Chấp nhận|🤝
+Acceptable|əkˈseptəbl|a|Chấp nhận được|👌
+Access|ˈækses|v|Sự truy cập / Truy cập|🔓
+Accidentally|ˌæksɪˈdentəli|r|Tình cờ, ngẫu nhiên|🎲
+Accommodate|əˈkɑːmədeɪt|v|Đáp ứng, cung cấp chỗ ở|🏨
+Accordingly|əˈkɔːrdɪŋli|r|Một cách phù hợp, theo đó|↪️
+Account|əˈkaʊnt|n|Tài khoản|👤
+Accountant|əˈkaʊntənt|n|Kế toán viên|🧑‍💼
+Accounting|əˈkaʊntɪŋ|n|Kế toán|🧮
+Accurate|ˈækjərət|a|Chính xác|🎯
+Accurately|ˈækjərətli|r|Một cách chính xác|📏
+Achieve|əˈtʃiːv|v|Đạt được|🏁
+Achievement|əˈtʃiːvmənt|n|Thành tựu|🏆
+Acquire|əˈkwaɪər|v|Đạt được, thâu tóm|🛒
+Acquisition|ˌækwɪˈzɪʃn|n|Sự giành được, sự thâu tóm (công ty)|🏢
+Act|ækt|v|Diễn xuất, hành động|🎭
+Activate|ˈæktɪveɪt|v|Kích hoạt|⚡
+Addition|əˈdɪʃn|n|Sự thêm vào, bổ sung|➕
+Additional|əˈdɪʃənl|a|Thêm vào, bổ sung|🧩
+Address|əˈdres|v|Giải quyết, xử lý (vấn đề)|🛠️
+Adequate|ˈædɪkwət|a|Đầy đủ, thỏa đáng|🆗
+Adhere|ədˈhɪr|v|Dính chặt, tuân thủ|📌
+Adjoining|əˈdʒɔɪnɪŋ|a|Kế bên, liền kề|🏘️
+Adjournment|əˈdʒɜːrnmənt|n|Sự hoãn lại, bế mạc (cuộc họp)|⏸️
+Adjust|əˈdʒʌst|v|Điều chỉnh|🔧
+Adjustable|əˈdʒʌstəbl|a|Có thể điều chỉnh|🎚️
+Adjustment|əˈdʒʌstmənt|n|Sự điều chỉnh|🎛️
+Administer|ədˈmɪnɪstər|v|Quản lý, thực thi|🗂️
+Administration|ədˌmɪnɪˈstreɪʃn|n|Sự quản lý, chính quyền|🏛️
+Administrative|ədˈmɪnɪstreɪtɪv|a|Thuộc hành chính|🗃️
+Administrator|ədˈmɪnɪstreɪtər|n|Người quản lý, quản trị viên|👨‍💻
+Admire|ədˈmaɪər|v|Ngưỡng mộ, khâm phục|😍
+Admission|ədˈmɪʃn|n|Sự vào cửa, phí vào cửa|🎟️
+Adopt|əˈdɑːpt|v|Thông qua, áp dụng|🗳️
+Advance|ədˈvæns|a|Trước, sớm (ví dụ: đặt trước)|⏰
+Advanced|ədˈvænst|a|Tiên tiến, cao cấp|🚀
+Advancement|ədˈvænsmənt|n|Sự tiến bộ, thăng tiến|📈
+Advantage|ədˈvæntɪdʒ|n|Lợi thế, ưu điểm|🥇
+Advertise|ˈædvərtaɪz|v|Quảng cáo|📣
+Advertisement|ˌædvərˈtaɪzmənt|n|Quảng cáo|🪧
+Advertising|ˈædvərtaɪzɪŋ|n|Ngành quảng cáo, hoạt động quảng cáo|📺
+Aesthetic|esˈθetɪk|a|Thuộc về thẩm mỹ|🎨
+Affect|əˈfekt|v|Ảnh hưởng, tác động|💥
+Afford|əˈfɔːrd|v|Đủ khả năng chi trả|💳
+Affordable|əˈfɔːrdəbl|a|Giá cả phải chăng|🏷️
+Affordably|əˈfɔːrdəbli|r|Với giá phải chăng|🪙
+Agenda|əˈdʒendə|n|Chương trình nghị sự|📋
+Agree|əˈɡriː|v|Đồng ý|👍
+Agreement|əˈɡriːmənt|n|Hợp đồng, thỏa thuận|📝
+Agriculture|ˈæɡrɪkʌltʃər|n|Nông nghiệp|🚜
+Aim|eɪm|v|Nhắm tới, mục tiêu|🏹
+Alert|əˈlɜːrt|n|Sự báo động, cảnh báo|🚨
+Alert|əˈlɜːrt|n|Cảnh báo, báo động|🔔
+Align|əˈlaɪn|v|Căn chỉnh, sắp hàng|📐
+Allow|əˈlaʊ|v|Cho phép|✔️
+Alternate|ˈɔːltərnət|a|Xen kẽ, luân phiên, thay thế|🔁
+Alternative|ɔːlˈtɜːrnətɪv|n|Sự thay thế, phương án khác|🔀
+Amazement|əˈmeɪzmənt|n|Sự ngạc nhiên|😲
+Ambitious|æmˈbɪʃəs|a|Có tham vọng, đầy hoài bão|🧗
+Amenity|əˈmenəti|n|Tiện nghi|🏊
+Analysis|əˈnæləsɪs|n|Sự phân tích|📊
+Analyst|ˈænəlɪst|n|Nhà phân tích|🕵️
+Analyze|ˈænəlaɪz|v|Phân tích|🔍
+Ancient|ˈeɪnʃənt|a|Cổ đại|🗿
+Anecdote|ˈænɪkdoʊt|n|Giai thoại, chuyện vặt|💬
+Anniversary|ˌænɪˈvɜːrsəri|n|Lễ kỷ niệm|🎂
+Announcement|əˈnaʊnsmənt|n|Thông báo|📢
+Annual|ˈænjuəl|a|Hằng năm, thường niên|📅
+Anticipate|ænˈtɪsɪpeɪt|v|Dự đoán, mong đợi|🔮
+Antique|ænˈtiːk|n|Đồ cổ, vật xưa|🏺
+Apparel|əˈpærəl|n|Y phục, quần áo|👕
+Appear|əˈpɪr|v|Xuất hiện|👀
+Appearance|əˈpɪrəns|n|Sự xuất hiện, vẻ bề ngoài|🪞
+Appendix|əˈpendɪks|n|Phụ lục|📑
+Appliance|əˈplaɪəns|n|Thiết bị, dụng cụ (thường là gia dụng)|🔌
+Applicant|ˈæplɪkənt|n|Ứng viên|🙋
+Application|ˌæplɪˈkeɪʃn|n|Đơn ứng tuyển, sự áp dụng|📄
+Apply|əˈplaɪ|v|Áp dụng, nộp đơn|🖊️
+Apply for|əˈplaɪ fɔːr|q|Nộp đơn, ứng tuyển|📨
+Appoint|əˈpɔɪnt|v|Bổ nhiệm|👉
+Appointment|əˈpɔɪntmənt|n|Cuộc hẹn, sự bổ nhiệm|🗓️
+Appreciate|əˈpriːʃieɪt|v|Cảm kích, đánh giá cao|🙏
+Appreciative|əˈpriːʃətɪv|a|Biết ơn, đánh giá cao|🥰
+Approach|əˈproʊtʃ|v|Tiếp cận|🚶
+Appropriate|əˈproʊpriət|a|Thích hợp|👔
+Approval|əˈpruːvl|n|Sự chấp thuận|✅
+Approve|əˈpruːv|v|Phê duyệt, chấp thuận|🖋️
+Approximately|əˈprɑːksɪmətli|r|Khoảng, xấp xỉ|〰️
+Architect|ˈɑːrkɪtekt|n|Kiến trúc sư|👷
+Architectural|ˌɑːrkɪˈtektʃərəl|a|Thuộc về kiến trúc|🕌
+Architecture|ˈɑːrkɪtektʃər|n|Kiến trúc|🏰
+Archive|ˈɑːrkaɪv|n|Kho lưu trữ, tài liệu lưu trữ|🗄️
+Argue|ˈɑːrɡjuː|v|Tranh luận, biện luận|🗣️
+Argument|ˈɑːrɡjumənt|n|Lý lẽ, sự tranh luận|⚖️
+Arrange|əˈreɪndʒ|v|Sắp xếp|🧹
+Arrangement|əˈreɪndʒmənt|n|Sự sắp xếp|💐
+Artificial|ˌɑːrtɪˈfɪʃl|a|Nhân tạo|🤖
+Aspect|ˈæspekt|n|Khía cạnh|🔷
+Aspiring|əˈspaɪərɪŋ|a|Có khát vọng, muốn trở thành|🌟
+Assemble|əˈsembl|v|Lắp ráp, tập hợp|🔩
+Assembly|əˈsembli|n|Sự lắp ráp|🏭
+Assess|əˈses|v|Đánh giá|🧐
+Asset|ˈæset|n|Tài sản, vốn quý|💎
+Assign|əˈsaɪn|v|Phân công, chỉ định|📤
+Assignment|əˈsaɪnmənt|n|Nhiệm vụ, sự phân công|📚
+Assist|əˈsɪst|v|Hỗ trợ, giúp đỡ|🆘
+Assistance|əˈsɪstəns|n|Sự hỗ trợ|🛟
+Assistant|əˈsɪstənt|n|Trợ lý, phụ tá|💁
+Associate|əˈsoʊsieɪt|n|Cộng sự, nhân viên|🧑‍🤝‍🧑
+Associated|əˈsoʊsieɪtɪd|a|Có liên quan, liên kết|🔗
+Assume|əˈsuːm|v|Cho rằng, đảm nhận (trách nhiệm)|🤔
+Assure|əˈʃʊr|v|Đảm bảo, cam đoan|🛡️
+Astronaut|ˈæstrənɔːt|n|Phi hành gia|🧑‍🚀
+Astronomy|əˈstrɑːnəmi|n|Thiên văn học|🔭
+At no charge|ət noʊ tʃɑːrdʒ|p|Miễn phí|🆓
+Athlete|ˈæθliːt|n|Vận động viên|🏃
+Athletic|æθˈletɪk|a|Thuộc về thể thao|⚽
+Attempt|əˈtempt|v|Cố gắng|💪
+Attend|əˈtend|v|Tham dự|🏫
+Attendance|əˈtendəns|n|Sự tham dự, chuyên cần|🙌
+Attendant|əˈtendənt|n|Người phục vụ, tiếp viên|🛎️
+Attendee|ˌætənˈdiː|n|Người tham dự|🪑
+Attendee|əˌtenˈdiː|n|Người tham dự|🎫
+Attention|əˈtenʃn|n|Sự chú ý|❗
+Attract|əˈtrækt|v|Thu hút|🧲
+Attractive|əˈtræktɪv|a|Hấp dẫn, thu hút|✨
+Attune|əˈtuːn|v|Làm cho hòa hợp|🎵
+Auction|ˈɔːkʃn|n|Cuộc đấu giá|🔨
+Audience|ˈɔːdiəns|n|Khán giả, thính giả|👏
+Audiovisual|ˌɔːdioʊˈvɪʒuəl|a|Nghe nhìn|📽️
+Authentic|ɔːˈθentɪk|a|Đích thực, chính cống|💯
+Author|ˈɔːθər|n|Tác giả|✍️
+Authority|əˈθɔːrəti|n|Thẩm quyền, nhà chức trách|👮
+Authorize|ˈɔːθəraɪz|v|Ủy quyền, cho phép|🔏
+Automated|ˈɔːtəmeɪtɪd|a|Tự động hóa|⚙️
+Automotive|ˌɔːtəˈmoʊtɪv|a|Thuộc về ô tô|🚗
+Autonomous|ɔːˈtɑːnəməs|a|Tự trị, tự động|🛸
+Availability|əˌveɪləˈbɪləti|n|Khả năng đáp ứng, tính sẵn có|📦
+Available|əˈveɪləbl|a|Có sẵn, rảnh rỗi|🟢
+Average|ˈævərɪdʒ|n|Trung bình|➗
+Avoid|əˈvɔɪd|v|Tránh|🚫
+Award-winning|əˈwɔːrd wɪnɪŋ|a|Từng đoạt giải thưởng|🏅
+Awareness|əˈwernəs|n|Nhận thức|💡
+Backdrop|ˈbækdrɑːp|n|Phông nền, bối cảnh|🌄
+Banquet|ˈbæŋkwɪt|n|Bữa tiệc lớn, yến tiệc|🍽️
+Be supposed to|bi səˈpoʊzd tu|q|Được cho là, phải|☝️
+Beautify|ˈbjuːtɪfaɪ|v|Làm đẹp, tô điểm|💅
+Belongings|bɪˈlɔːŋɪŋz|n|Đồ dùng cá nhân|🎒
+Benefit|ˈbenɪfɪt|v|Có lợi|😊
+Benefits|ˈbenɪfɪts|n|Phúc lợi, lợi ích|🎁
+Beverage|ˈbevərɪdʒ|n|Đồ uống|🥤
+Bid|bɪd|n|Sự đấu thầu, giá thầu|💰
+Bill|bɪl|n|Hóa đơn|🧾
+Bin|bɪn|n|Thùng chứa|🗑️
+Biographer|baɪˈɑːɡrəfər|n|Người viết tiểu sử|🖊️
+Biography|baɪˈɑːɡrəfi|n|Tiểu sử|📖
+Biweekly|ˌbaɪˈwiːkli|r|Hai tuần một lần|📆
+Board|bɔːrd|v|Lên tàu, lên xe|🚆
+Boarding pass|ˈbɔːrdɪŋ pæs|n|Thẻ lên máy bay|🛫
+Bold|boʊld|a|Táo bạo, dũng cảm, đậm (nét)|🦁
+Book|bʊk|v|Đặt chỗ|🛏️
+Bookkeeping|ˈbʊkkiːpɪŋ|n|Công việc kế toán, ghi chép sổ sách|📒
+Border|ˈbɔːrdər|v|Tiếp giáp, bao quanh|🗺️
+Borrow|ˈbɑːroʊ|v|Vay, mượn|🤲
+Botanical|bəˈtænɪkl|a|Thuộc thực vật học|🌿
+Boulevard|ˈbʊləvɑːrd|n|Đại lộ|🛣️
+Branch|bræntʃ|n|Chi nhánh|🏦
+Breach|briːtʃ|n|Sự vi phạm|⛔
+Breathtaking|ˈbreθteɪkɪŋ|a|Ngoạn mục, hấp dẫn|🏞️
+Brief|briːf|a|Ngắn gọn|⏱️
+Broadcast|ˈbrɔːdkæst|v|Phát sóng|📡
+Brochure|broʊˈʃʊr|n|Tờ rơi, sách quảng cáo|📰
+Broken|ˈbroʊkən|a|Hỏng, vỡ|💔
+Bucket|ˈbʌkɪt|n|Cái xô, thùng|🪣
+Budget|ˈbʌdʒɪt|n|Ngân sách|💵
+Bulk|bʌlk|n|Số lượng lớn|🚛
+Bulletin board|ˈbʊlətɪn bɔːrd|n|Bảng tin|📌
+Bustle|ˈbʌsl|n|Sự huyên náo, nhộn nhịp|🏙️
+Bypass|ˈbaɪpæs|v|Đi vòng, bỏ qua|⤵️
+Bypass|ˈbaɪpæs|n|Đường vòng|🔄
+Cabin|ˈkæbɪn|n|Khoang (máy bay, tàu), nhà gỗ nhỏ|🛖
+Cafeteria|ˌkæfəˈtɪriə|n|Quán ăn tự phục vụ|🍱
+Calculate|ˈkælkjuleɪt|v|Tính toán|🔢`;
+const T={n:['Danh từ','#e8b93c'],v:['Động từ','#ee8a55'],a:['Tính từ','#72ad4f'],r:['Trạng từ','#9b72c4'],p:['Cụm từ','#4a91d0'],q:['Cụm động từ','#6d8c9c']};
+const W=RAW.split('\n').map((l,i)=>{const[w,ipa,t,vi,e]=l.split('|');return{id:i+1,w,ipa,t,vi,e}});
+const $=id=>document.getElementById(id);
+let S={done:{},hard:{},dark:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem('toeic190')))}catch(e){}
+const save=()=>{try{localStorage.setItem('toeic190',JSON.stringify(S))}catch(e){}};
+let list=[],i=0,mode='card',back=false,rev=false,answered=false;
+const mix=a=>{for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+
+$('range').add(new Option('Cả 190 từ',''));
+for(let s=1;s<=190;s+=38)$('range').add(new Option(`Từ ${s}–${s+37}`,s));
+for(const k in T)$('pos').add(new Option(T[k][0],k));
+
+function filter(){
+  const r=+$('range').value,p=$('pos').value,st=$('status').value,q=$('q').value.trim().toLowerCase();
+  list=W.filter(x=>(!r||x.id>=r&&x.id<r+38)&&(!p||x.t==p)&&(!st||(st=='new'?!S.done[x.id]:S[st][x.id]))&&(x.w+' '+x.vi).toLowerCase().includes(q));
+  i=0;show();
+}
+function say(){
+  const x=list[i];if(!x||!window.speechSynthesis)return;
+  const u=new SpeechSynthesisUtterance(x.w);u.lang='en-US';u.rate=.9;
+  speechSynthesis.cancel();speechSynthesis.speak(u);
+}
+function stats(){
+  const n=Object.keys(S.done).length,x=list[i];
+  $('bar').value=n;
+  $('info').textContent=`Đã thuộc ${n}/190. ${x?`Thẻ ${i+1}/${list.length} (STT ${x.id})`:''}`;
+  $('done').className=x&&S.done[x.id]?'on':'';
+  $('hard').className=x&&S.hard[x.id]?'on':'';
+}
+function face(){
+  const x=list[i],c=$('card');
+  c.style.setProperty('--c',T[x.t][1]);
+  const meaning=`<div class="big">${x.vi}</div>`;
+  const word=`<div class="big">${x.w}</div><div class="mute">/${x.ipa}/</div>`;
+  const full=`<div class="pic">${x.e}</div>${word}${meaning}<div class="mute">${T[x.t][0]}</div><a target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(x.w)}">Xem ảnh thực tế</a>`;
+  if(mode=='card')c.innerHTML=back?full:`<div class="pic">${x.e}</div>${rev?meaning:word}<p class="mute">Chạm để lật</p>`;
+  else if(answered)c.innerHTML=full;
+  else if(mode=='quiz')c.innerHTML=`<div class="pic">${x.e}</div>${rev?meaning:word}`;
+  else c.innerHTML=`<div class="pic">${x.e}</div>${meaning}<p class="mute">Bấm 🔊 để nghe, rồi gõ từ tiếng Anh</p>`;
+}
+function show(){
+  back=answered=false;$('opts').innerHTML='';stats();
+  const x=list[i];
+  if(!x){$('card').innerHTML='Không có từ nào. Hãy đổi bộ lọc.';return}
+  face();
+  if(mode=='quiz'){
+    const key=rev?'w':'vi';
+    const wrong=mix(W.filter(y=>y.w!=x.w&&y[key]!=x[key])).slice(0,3);
+    mix([x,...wrong]).forEach(y=>{
+      const b=document.createElement('button');b.textContent=y[key];
+      b.onclick=()=>{
+        if(answered)return;
+        const ok=y===x;b.className=ok?'ok':'no';
+        [...$('opts').children].forEach(o=>{if(o.textContent==x[key])o.className='ok'});
+        finish(ok);
+      };
+      $('opts').append(b);
+    });
+  }
+  if(mode=='type'){
+    $('opts').innerHTML='<input id="ans" autocomplete="off" autocapitalize="off" placeholder="Gõ rồi nhấn Enter"><div id="res" role="status"></div>';
+    $('ans').onkeydown=e=>{
+      if(e.key!='Enter')return;
+      if(answered)return go(1);
+      const ok=$('ans').value.trim().toLowerCase()==x.w.toLowerCase();
+      $('res').textContent=ok?'Đúng rồi!':'Chưa đúng, đáp án: '+x.w;
+      finish(ok);
+    };
+  }
+}
+function finish(ok){
+  answered=true;
+  if(!ok){S.hard[list[i].id]=1;save()}
+  face();stats();say();
+}
+function go(d){if(list.length){i=(i+d+list.length)%list.length;show()}}
+function flip(){
+  if(mode!='card'||!list[i])return;
+  back=!back;face();
+  const c=$('card');c.classList.remove('flip');void c.offsetWidth;c.classList.add('flip');
+}
+function mark(k){
+  const x=list[i];if(!x)return;
+  if(S[k][x.id])delete S[k][x.id];
+  else{S[k][x.id]=1;delete S[k=='done'?'hard':'done'][x.id]}
+  save();stats();
+}
+function setMode(m){
+  mode=m;
+  [...$('modes').children].forEach(b=>b.className=b.dataset.m==m?'on':'');
+  show();
+}
+$('modes').onclick=e=>{if(e.target.dataset.m)setMode(e.target.dataset.m)};
+['range','pos','status'].forEach(k=>$(k).onchange=filter);
+$('q').oninput=filter;
+$('shuf').onclick=()=>{mix(list);i=0;show()};
+$('rand').onclick=()=>{filter();list=mix(list).slice(0,+$('count').value);show()};
+$('dir').onclick=()=>{rev=!rev;$('dir').textContent=rev?'Việt → Anh':'Anh → Việt';show()};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('say').onclick=say;
+$('done').onclick=()=>mark('done');$('hard').onclick=()=>mark('hard');
+$('theme').onclick=()=>{S.dark=!S.dark;document.documentElement.className=S.dark?'dark':'';save()};
+$('card').onclick=e=>{if(e.target.tagName!='A')flip()};
+let sx=0;
+$('card').ontouchstart=e=>sx=e.touches[0].clientX;
+$('card').ontouchend=e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>60){e.preventDefault();go(d<0?1:-1)}};
+document.onkeydown=e=>{
+  if(/INPUT|SELECT|BUTTON|A/.test(e.target.tagName)||e.ctrlKey||e.metaKey)return;
+  const k=e.key.toLowerCase();
+  if(k==' '){e.preventDefault();flip()}
+  if(k=='arrowleft')go(-1);
+  if(k=='arrowright')go(1);
+  if(k=='s')say();
+  if(k=='k')mark('done');
+  if(k=='h')mark('hard');
+};
+document.documentElement.className=S.dark?'dark':'';
+list=[...W];setMode('card');
+</script>
+</body>
+</html>
